@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material & Truck Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .result-item {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .result-value {
+            font-weight: bold;
+            color: #007BFF;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <h2>Material Calculator</h2>
+    
+    <div class="input-group">
+        <label for="sqMeters">Square Meters</label>
+        <input type="number" id="sqMeters" placeholder="e.g., 150" step="any">
+    </div>
+    
+    <div class="input-group">
+        <label for="depth">Depth</label>
+        <input type="number" id="depth" placeholder="e.g., 2.5" step="any">
+    </div>
+    
+    <button onclick="calculateRequirements()">Calculate</button>
+
+    <div class="results" id="resultsBlock" style="display: none;">
+        <div class="result-item">Amount Needed: <span class="result-value" id="resAmount">0</span></div>
+        <div class="result-item">Amount of Trucks: <span class="result-value" id="resTrucks">0</span></div>
+    </div>
+</div>
+
+<script>
+    function calculateRequirements() {
+        // 1. Grab the values the user typed in
+        const sqMeters = parseFloat(document.getElementById('sqMeters').value);
+        const depth = parseFloat(document.getElementById('depth').value);
+
+        // 2. Make sure they actually entered valid numbers
+        if (isNaN(sqMeters) || isNaN(depth) || sqMeters < 0 || depth < 0) {
+            alert("Please enter valid numbers for both fields.");
+            return;
+        }
+
+        // 3. Perform the formulas you provided
+        const amountNeeded = 2.3 * depth * sqMeters;
+        const trucksNeeded = amountNeeded / 26;
+
+        // 4. Update the text on the page (rounded to 2 decimal places for neatness)
+        document.getElementById('resAmount').textContent = amountNeeded.toFixed(2);
+        
+        // Round up to whole trucks (e.g. 2.4 trucks = 3 trucks)
+        document.getElementById('resTrucks').textContent = Math.ceil(trucksNeeded);
+
+        // 5. Make the results block visible
+        document.getElementById('resultsBlock').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
